@@ -25,9 +25,9 @@ mysql_variables=
     monitor_read_only_interval=1000
     monitor_replication_lag_interval=2000
     
-    # Usuario Monitor creado en init_cluster.sql
-    monitor_username="monitor_user"
-    monitor_password="monitor_password"
+    # Usuario Monitor creado en init_cluster.sh
+    monitor_username="${APP2_MONITOR_USER}"
+    monitor_password="${APP2_MONITOR_PASSWORD}"
 }
 
 mysql_servers =
@@ -43,9 +43,9 @@ mysql_servers =
 mysql_users =
 (
     # Usuario de la aplicación (Coincidir con .env APP2_DB_USER)
-    { username = "user" , password = "password" , default_hostgroup = 10 },
+    { username = "${APP2_DB_USER}" , password = "${APP2_DB_PASSWORD}" , default_hostgroup = 10 },
     # Usuario root para mantenimiento remoto si se requiere
-    { username = "root" , password = "root_password" , default_hostgroup = 10 }
+    { username = "root" , password = "${APP2_DB_ROOT_PASSWORD}" , default_hostgroup = 10 }
 )
 
 mysql_query_rules =
